@@ -1,7 +1,13 @@
+// Lianlian Shen c0945951
+// Reusable User Form component - Used for both creating and updating users
+// Handles all user information input fields
+
 import React, { useState, useEffect } from 'react';
+import { TextInputField, TextareaField, Pane } from 'evergreen-ui'
+import 'bootstrap/dist/css/bootstrap.min.css'
 
 export default function UserForm({ initialUser = {}, onSubmit }) {
-  // Initialize form data with default values
+  // Form data state - holds all user information
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -16,12 +22,12 @@ export default function UserForm({ initialUser = {}, onSubmit }) {
     notes: ''
   });
 
-  // Update form data when initialUser prop changes (for update mode)
+  // Populate form with existing user data when in edit mode
   useEffect(() => {
     if (initialUser && Object.keys(initialUser).length > 0) {
-      // Format date for input field (YYYY-MM-DD format)
       const formattedUser = {
         ...initialUser,
+        // Convert date to ISO format for date input
         dob: initialUser.dob ? new Date(initialUser.dob).toISOString().split('T')[0] : ''
       };
       setFormData(prev => ({ ...prev, ...formattedUser }));
@@ -37,17 +43,18 @@ export default function UserForm({ initialUser = {}, onSubmit }) {
     }));
   };
 
-  // Handle submit event
+  // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Pass formData here
-    if (typeof onSubmit === 'function') onSubmit(formData);
+    if (typeof onSubmit === 'function') {
+      onSubmit(formData);
+    }
   };
 
   return (
     <form onSubmit={handleSubmit} className="needs-validation" noValidate>
 
-{/* Personal information UI section */}
+      {/* First and Last Name Section */}
       <div className="row mb-3">
         <div className="col-md-6">
           <label className="form-label">
@@ -79,6 +86,7 @@ export default function UserForm({ initialUser = {}, onSubmit }) {
         </div>
       </div>
 
+      {/* Date of Birth and Email Section */}
       <div className="row mb-3">
         <div className="col-md-6">
           <label className="form-label">
@@ -110,6 +118,7 @@ export default function UserForm({ initialUser = {}, onSubmit }) {
         </div>
       </div>
 
+      {/* Phone Number Section */}
       <div className="row mb-3">
         <div className="col-md-6">
           <label className="form-label">
@@ -127,6 +136,7 @@ export default function UserForm({ initialUser = {}, onSubmit }) {
         </div>
       </div>
 
+      {/* Primary Address Section */}
       <div className="mb-3">
         <label className="form-label">
           Address 1 <span className="text-danger">*</span>
@@ -142,6 +152,7 @@ export default function UserForm({ initialUser = {}, onSubmit }) {
         />
       </div>
 
+      {/* Secondary Address Section */}
       <div className="mb-3">
         <label className="form-label">Address 2</label>
         <input
@@ -154,6 +165,7 @@ export default function UserForm({ initialUser = {}, onSubmit }) {
         />
       </div>
 
+      {/* City, Postal Code, and Country Section */}
       <div className="row mb-3">
         <div className="col-md-4">
           <label className="form-label">
@@ -199,6 +211,7 @@ export default function UserForm({ initialUser = {}, onSubmit }) {
         </div>
       </div>
 
+      {/* Notes Section */}
       <div className="mb-3">
         <label className="form-label">Notes</label>
         <textarea
@@ -211,7 +224,7 @@ export default function UserForm({ initialUser = {}, onSubmit }) {
         />
       </div>
 
-      {/* Submit Button */}
+      {/* Submit Button - Dynamic text based on create vs update mode */}
       <div className="d-grid gap-2 d-md-flex justify-content-md-end">
         <button
           type="submit"
